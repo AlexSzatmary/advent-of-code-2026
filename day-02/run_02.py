@@ -1,5 +1,6 @@
 import sys
 import timeit
+from collections import Counter
 
 
 def parse(lines: list[str]) -> str:
@@ -19,6 +20,21 @@ def solve_1(program: str) -> int:
     return distance
 
 
+def solve_2(program: str) -> int:
+    c_to_i = {c: i for (i, c) in enumerate("roygbv")}
+    letters = Counter(program)
+    here = "r"
+    distance = 0
+    if "r" in letters:
+        distance += 6
+    for c in "rvbgyo":
+        if c in letters:
+            distance += (c_to_i[c] - c_to_i[here]) % 6
+            distance += 6 * (letters[c] - 1)
+            here = c
+    return distance
+
+
 def main(argv: list[str] | None = None) -> None:
     if argv is None:
         argv = sys.argv
@@ -30,8 +46,8 @@ def main(argv: list[str] | None = None) -> None:
     start = timeit.default_timer()
     if "1" in argv:
         print(solve_1(program))
-    # if "2" in argv:
-    #     print(solve_2(program))
+    if "2" in argv:
+        print(solve_2(program))
 
     stop = timeit.default_timer()
     if "time" in argv:
