@@ -1,0 +1,5 @@
+[lint]
+select = ["E", "F", "W", "C", "UP", "B", "N", "ANN", "BLE", "FBT", "A", "C4", "T10", 
+          "EM", "EXE", "NPY", "RUF"]
+ignore = ["non-lowercase-parameter-name", "non-lowercase-variable-in-function"]
+preview = true
