@@ -13,6 +13,12 @@ def solve_1(ns: list[int]) -> int:
     return most_common[0][0] * most_common[1][0] * most_common[2][0]
 
 
+def solve_2(ns: list[int]) -> int:
+    c = Counter(ns)
+    most_common = c.most_common()
+    return most_common[-3][0] * most_common[-2][0] * most_common[-1][0]
+
+
 def main(argv: list[str] | None = None) -> None:
     if argv is None:
         argv = sys.argv
@@ -24,8 +30,8 @@ def main(argv: list[str] | None = None) -> None:
     start = timeit.default_timer()
     if "1" in argv:
         print(solve_1(ns))
-    # if "2" in argv:
-    #     print(solve_2(ns))
+    if "2" in argv:
+        print(solve_2(ns))
 
     stop = timeit.default_timer()
     if "time" in argv:
