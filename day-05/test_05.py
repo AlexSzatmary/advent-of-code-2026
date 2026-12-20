@@ -1,7 +1,7 @@
 import os
 
 import pytest
-from run_05 import parse, solve_1, find_all_numbers
+from run_05 import parse, solve_1, find_all_numbers, solve_2
 
 
 def load(file_name: str) -> list[str]:
@@ -53,3 +53,7 @@ def test_find_all_numbers(data_1: list[str]) -> None:
 
 def test_solve_1(data_1: list[str]) -> None:
     assert solve_1(data_1) == 4268
+
+
+def test_solve_2(data_1: list[str]) -> None:
+    assert solve_2(data_1) == 35332647

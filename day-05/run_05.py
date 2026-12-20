@@ -47,8 +47,28 @@ def find_all_numbers(buttons: list[str]) -> set[int]:
     return ns
 
 
+def find_all_numbers_2(buttons: list[str]) -> set[int]:
+    ns = {0}
+    functions = make_functions(buttons)
+    next_ns = [0]
+    while next_ns:
+        next_next_ns = []
+        for p in next_ns:
+            for f in functions:
+                q = f(p)
+                if q < 10000 and q not in ns:
+                    next_next_ns.append(q)
+                    ns.add(q)
+        next_ns = next_next_ns
+    return ns
+
+
 def solve_1(buttons: list[str]) -> int:
     return sum(find_all_numbers(buttons))
+
+
+def solve_2(buttons: list[str]) -> int:
+    return sum(find_all_numbers_2(buttons))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -62,8 +82,8 @@ def main(argv: list[str] | None = None) -> None:
     start = timeit.default_timer()
     if "1" in argv:
         print(solve_1(buttons))
-    # if "2" in argv:
-    #     print(solve_2(buttons))
+    if "2" in argv:
+        print(solve_2(buttons))
 
     stop = timeit.default_timer()
     if "time" in argv:
