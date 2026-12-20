@@ -39,6 +39,7 @@ def test_solve_1(data_all: list[list[str]]) -> None:
     assert solve_1(data_all[8]) == 5
     assert solve_1(data_all[9]) == 30
 
+
 def test_solve_2(data_all: list[list[str]]) -> None:
     assert solve_2(data_all[10]) == 1
     assert solve_2(data_all[11]) == 1
