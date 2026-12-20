@@ -28,6 +28,10 @@ def solve_1(barcodes: list[str]) -> int:
     return sum(len(compress_barcode(bc)) for bc in barcodes)
 
 
+def solve_2(barcodes: list[str]) -> int:
+    return len(compress_barcode("".join(barcodes)))
+
+
 def main(argv: list[str] | None = None) -> None:
     if argv is None:
         argv = sys.argv
@@ -39,8 +43,8 @@ def main(argv: list[str] | None = None) -> None:
     start = timeit.default_timer()
     if "1" in argv:
         print(solve_1(barcodes))
-    # if "2" in argv:
-    #     print(solve_2(barcodes))
+    if "2" in argv:
+        print(solve_2(barcodes))
 
     stop = timeit.default_timer()
     if "time" in argv:
