@@ -1,7 +1,7 @@
 import os
 
 import pytest
-from run_03 import parse, solve_1
+from run_03 import parse, solve_1, solve_2
 
 
 def load(file_name: str) -> list[str]:
@@ -18,7 +18,7 @@ def data_1() -> list[str]:
 
 @pytest.fixture
 def data_all() -> list[list[str]]:
-    return [parse(load(f"inex-03-{i}.txt")) for i in range(1, 11)]
+    return [parse(load(f"inex-03-{i}.txt")) for i in range(1, 19)]
 
 
 def test_parse(data_1: list[str]) -> None:
@@ -38,3 +38,13 @@ def test_solve_1(data_all: list[list[str]]) -> None:
     assert solve_1(data_all[7]) == 2
     assert solve_1(data_all[8]) == 5
     assert solve_1(data_all[9]) == 30
+
+def test_solve_2(data_all: list[list[str]]) -> None:
+    assert solve_2(data_all[10]) == 1
+    assert solve_2(data_all[11]) == 1
+    assert solve_2(data_all[12]) == 1
+    assert solve_2(data_all[13]) == 1
+    assert solve_2(data_all[14]) == 6
+    assert solve_2(data_all[15]) == 6
+    assert solve_2(data_all[16]) == 5
+    assert solve_2(data_all[17]) == 196

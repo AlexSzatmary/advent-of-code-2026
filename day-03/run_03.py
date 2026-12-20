@@ -21,6 +21,29 @@ def solve_1(forest: list[str]) -> int:
     return n_trees
 
 
+def solve_2(forest: list[str]) -> int:
+    n_trees = 0
+    imax = len(forest)
+    jmax = len(forest[0])
+    for i in range(len(forest) - 1):
+        for j in range(len(forest[0]) - 1):
+            if forest[i][j] == "#":
+                for dx in range(0, imax - i):
+                    for dy in range(1, jmax - j):
+                        if (
+                            (i + dy < imax and j - dx >= 0)
+                            and (i + dx + dy) < imax
+                            and (j + dy - dx) < jmax
+                        ):
+                            if (
+                                forest[i + dx][j + dy] == "#"
+                                and forest[i + dy][j - dx] == "#"
+                                and forest[i + dx + dy][j + dy - dx] == "#"
+                            ):
+                                n_trees += 1
+    return n_trees
+
+
 def main(argv: list[str] | None = None) -> None:
     if argv is None:
         argv = sys.argv
@@ -32,8 +55,8 @@ def main(argv: list[str] | None = None) -> None:
     start = timeit.default_timer()
     if "1" in argv:
         print(solve_1(forest))
-    # if "2" in argv:
-    #     print(solve_2(forest))
+    if "2" in argv:
+        print(solve_2(forest))
 
     stop = timeit.default_timer()
     if "time" in argv:
